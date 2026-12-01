@@ -7,6 +7,7 @@ public class ProfileSelectionTransition : MonoBehaviour
     [SerializeField] private CanvasGroup titleBoard;
     [SerializeField] private CanvasGroup profileCardsContainer;
     [SerializeField] private CanvasGroup settingsButton;
+    [SerializeField] private CanvasGroup exitButton;
     [SerializeField] private CanvasGroup continueButton;
 
     [Header("Create Modal")]
@@ -28,6 +29,7 @@ public class ProfileSelectionTransition : MonoBehaviour
     private Vector2 titleHome;
     private Vector2 cardsHome;
     private Vector2 settingsHome;
+    private Vector2 exitHome;
     private Vector2 continueHome;
     private Vector2 createTitleHome;
     private Vector2 deleteTitleHome;
@@ -42,6 +44,8 @@ public class ProfileSelectionTransition : MonoBehaviour
         titleHome = Rect(titleBoard).anchoredPosition;
         cardsHome = Rect(profileCardsContainer).anchoredPosition;
         settingsHome = Rect(settingsButton).anchoredPosition;
+        if (exitButton != null)
+            exitHome = Rect(exitButton).anchoredPosition;
         continueHome = Rect(continueButton).anchoredPosition;
 
         createTitleHome = modalTitleBoard.anchoredPosition;
@@ -60,6 +64,7 @@ public class ProfileSelectionTransition : MonoBehaviour
         SetInteraction(titleBoard, false);
         SetInteraction(profileCardsContainer, false);
         SetInteraction(settingsButton, false);
+        SetInteraction(exitButton, false);
         SetInteraction(continueButton, false);
 
         float elapsed = 0f;
@@ -82,6 +87,7 @@ public class ProfileSelectionTransition : MonoBehaviour
         SetInteraction(titleBoard, true);
         SetInteraction(profileCardsContainer, true);
         SetInteraction(settingsButton, true);
+        SetInteraction(exitButton, true);
         SetInteraction(continueButton, true);
 
         transitioning = false;
@@ -92,6 +98,7 @@ public class ProfileSelectionTransition : MonoBehaviour
         titleBoard.alpha = progress;
         profileCardsContainer.alpha = progress;
         settingsButton.alpha = progress;
+        if (exitButton != null) exitButton.alpha = progress;
         continueButton.alpha = progress;
 
         float remaining = 1f - progress;
@@ -104,6 +111,10 @@ public class ProfileSelectionTransition : MonoBehaviour
 
         Rect(settingsButton).anchoredPosition =
             settingsHome + Vector2.up * settingsMoveUp * remaining;
+
+        if (exitButton != null)
+            Rect(exitButton).anchoredPosition =
+                exitHome + Vector2.up * settingsMoveUp * remaining;
 
         Rect(continueButton).anchoredPosition =
             continueHome + Vector2.down * continueMoveDown * remaining;
@@ -161,6 +172,7 @@ public class ProfileSelectionTransition : MonoBehaviour
         SetInteraction(titleBoard, false);
         SetInteraction(profileCardsContainer, false);
         SetInteraction(settingsButton, false);
+        SetInteraction(exitButton, false);
         SetInteraction(continueButton, false);
         SetInteraction(activeModal, false);
 
@@ -192,6 +204,7 @@ public class ProfileSelectionTransition : MonoBehaviour
             SetInteraction(titleBoard, true);
             SetInteraction(profileCardsContainer, true);
             SetInteraction(settingsButton, true);
+            SetInteraction(exitButton, true);
             SetInteraction(continueButton, true);
 
             activeModal = null;
@@ -206,6 +219,7 @@ public class ProfileSelectionTransition : MonoBehaviour
         titleBoard.alpha = 1f - amount;
         profileCardsContainer.alpha = 1f - amount;
         settingsButton.alpha = 1f - amount;
+        if (exitButton != null) exitButton.alpha = 1f - amount;
         continueButton.alpha = 1f - amount;
         activeModal.alpha = amount;
 
@@ -217,6 +231,10 @@ public class ProfileSelectionTransition : MonoBehaviour
 
         Rect(settingsButton).anchoredPosition =
             settingsHome + Vector2.up * settingsMoveUp * amount;
+
+        if (exitButton != null)
+            Rect(exitButton).anchoredPosition =
+                exitHome + Vector2.up * settingsMoveUp * amount;
 
         Rect(continueButton).anchoredPosition =
             continueHome + Vector2.down * continueMoveDown * amount;
@@ -233,6 +251,7 @@ public class ProfileSelectionTransition : MonoBehaviour
 
     private static void SetInteraction(CanvasGroup group, bool enabled)
     {
+        if (group == null) return;
         group.interactable = enabled;
         group.blocksRaycasts = enabled;
     }

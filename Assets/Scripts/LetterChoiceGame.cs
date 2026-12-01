@@ -458,11 +458,7 @@ public class LetterChoiceGame : MonoBehaviour
             requiredWrongCount < 0 ||
             wrongChoices.Count < requiredWrongCount)
         {
-            foreach (Button button in choiceButtons)
-            {
-                if (button != null)
-                    button.interactable = false;
-            }
+            DisableQuizCards();
 
             Debug.LogError(
                 "Quiz needs valid Match Forms and enough distinct wrong Choices."
@@ -500,6 +496,23 @@ public class LetterChoiceGame : MonoBehaviour
 
             SetupQuizChoiceSound(i, choice);
         }
+    }
+
+    // Each card and its separate speaker share the same disabled state.
+    private void DisableQuizCards()
+    {
+        if (choiceButtons != null)
+        {
+            foreach (Button button in choiceButtons)
+                if (button != null) button.interactable = false;
+        }
+
+        if (choiceSoundButtons != null)
+        {
+            foreach (Button button in choiceSoundButtons)
+                if (button != null) button.interactable = false;
+        }
+        // ResetQuiz restores each speaker only when its audio clip is available.
     }
 
     private void CheckAnswer(string selectedLetter, int choiceIndex)
@@ -543,8 +556,7 @@ public class LetterChoiceGame : MonoBehaviour
             successSoundRoutine =
                 StartCoroutine(PlayQuizSuccessSequence());
 
-            foreach (Button button in choiceButtons)
-                button.interactable = false;
+            DisableQuizCards();
         }
         else
         {

@@ -48,8 +48,7 @@ public class PictureHuntGame : MonoBehaviour
         {
             foreach (PictureCard card in cards)
             {
-                if (card != null && card.button != null)
-                    card.button.interactable = false;
+                SetCardInteractable(card, false);
             }
         }
 
@@ -293,7 +292,7 @@ public class PictureHuntGame : MonoBehaviour
         if (isCorrect)
         {
             foundCorrectAnswers.Add(index);
-            cards[index].button.interactable = false;
+            SetCardInteractable(cards[index], false);
         }
 
         AudioClip feedbackSound =
@@ -370,7 +369,7 @@ public class PictureHuntGame : MonoBehaviour
             finished = true;
 
             foreach (PictureCard card in cards)
-                card.button.interactable = false;
+                SetCardInteractable(card, false);
 
             checkingAnswer = false;
 
@@ -391,6 +390,15 @@ public class PictureHuntGame : MonoBehaviour
         {
             inputLock.Unlock();
         }
+    }
+
+    private static void SetCardInteractable(PictureCard card, bool interactable)
+    {
+        if (card == null) return;
+        if (card.button != null) card.button.interactable = interactable;
+        if (!interactable && card.soundButton != null)
+            card.soundButton.interactable = false;
+        // SetupGame restores speakers according to the availability of word audio.
     }
 
     private void PlayPictureWord(

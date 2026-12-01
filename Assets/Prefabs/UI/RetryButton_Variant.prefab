@@ -108,5 +108,28 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 8705935947833668033, guid: 261d8e932e2f48c47ab94f95e4fb7547, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3198476984301245752, guid: 261d8e932e2f48c47ab94f95e4fb7547, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6384575221473590244}
   m_SourcePrefab: {fileID: 100100000, guid: 261d8e932e2f48c47ab94f95e4fb7547, type: 3}
+--- !u!1 &5439162001879133830 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3198476984301245752, guid: 261d8e932e2f48c47ab94f95e4fb7547, type: 3}
+  m_PrefabInstance: {fileID: 7428842458148453310}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6384575221473590244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5439162001879133830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cae3160f81de0dd44b4c4753098ed0b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ContinueButtonWiggle
+  angle: 2
+  scaleAmount: 0.035
+  cyclesPerSecond: 0.8

@@ -53,25 +53,36 @@ public class IslandCurrentLetterPointer : MonoBehaviour
         visual.SetActive(false);
     }
 
+
     private void LateUpdate()
     {
         if (arrow == null) return;
-        PlayerProfileData profile = PlayerProfileManager.Instance != null
-            ? PlayerProfileManager.Instance.SelectedProfile : null;
+
+        PlayerProfileData profile =
+            PlayerProfileManager.Instance != null
+                ? PlayerProfileManager.Instance.SelectedProfile
+                : null;
+
         IslandLetterButton target = null;
+
 
         if (profile != null)
         {
             int current = profile.highestUnlockedLetterIndex;
-            bool completed = Array.IndexOf(
-                profile.completedLetterIndices ?? Array.Empty<int>(), current) >= 0;
-            if (!completed && current / 5 == SceneNavigator.SelectedIslandIndex)
+
+            // Only show the arrow on the island
+            // containing the latest unlocked letter.
+            int currentIsland = current / 5;
+
+            if (SceneNavigator.SelectedIslandIndex == currentIsland)
             {
+                int localIndex = current % 5;
+
                 foreach (IslandLetterButton letter in letters)
                 {
-                    if (letter != null && letter.isActiveAndEnabled &&
-                        letter.LocalLetterIndex == current % 5 &&
-                        letter.GetComponent<Button>().IsInteractable())
+                    if (letter != null &&
+                        letter.isActiveAndEnabled &&
+                        letter.LocalLetterIndex == localIndex)
                     {
                         target = letter;
                         break;
@@ -80,30 +91,61 @@ public class IslandCurrentLetterPointer : MonoBehaviour
             }
         }
 
+
         arrow.gameObject.SetActive(target != null);
+
         if (target == null) return;
 
-        RectTransform targetRect = target.transform as RectTransform;
+        RectTransform targetRect =
+            target.transform as RectTransform;
+
         if (targetRect == null) return;
+
         targetRect.GetWorldCorners(corners);
-        Vector3 topCenter = (corners[1] + corners[2]) * 0.5f;
-        Canvas targetCanvas = target.GetComponentInParent<Canvas>();
-        Camera targetCamera = targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay
-            ? null : targetCanvas.worldCamera;
-        Camera arrowCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay
-            ? null : canvas.worldCamera;
-        Vector2 screen = RectTransformUtility.WorldToScreenPoint(targetCamera, topCenter);
-        RectTransform parent = (RectTransform)canvas.transform;
+
+        Vector3 topCenter =
+            (corners[1] + corners[2]) * 0.5f;
+
+        Canvas targetCanvas =
+            target.GetComponentInParent<Canvas>();
+
+        Camera targetCamera =
+            targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay
+                ? null
+                : targetCanvas.worldCamera;
+
+        Camera arrowCamera =
+            canvas.renderMode == RenderMode.ScreenSpaceOverlay
+                ? null
+                : canvas.worldCamera;
+
+        Vector2 screen =
+            RectTransformUtility.WorldToScreenPoint(
+                targetCamera, topCenter
+            );
+
+        RectTransform parent =
+            (RectTransform)canvas.transform;
+
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
             parent, screen, arrowCamera, out Vector2 point))
         {
-            float bounce = (1f + Mathf.Sin(Time.unscaledTime * bounceSpeed *
-                Mathf.PI * 2f)) * 0.5f * bounceHeight;
-            arrow.localPosition = new Vector3(point.x,
-                point.y + gapAboveLetter + bounce, 0f);
+            float bounce =
+                (1f + Mathf.Sin(
+                    Time.unscaledTime * bounceSpeed *
+                    Mathf.PI * 2f
+                )) * 0.5f * bounceHeight;
+
+            arrow.localPosition = new Vector3(
+                point.x,
+                point.y + gapAboveLetter + bounce,
+                0f
+            );
         }
+
         arrow.SetAsLastSibling();
     }
+
 
     private void OnDisable()
     {
