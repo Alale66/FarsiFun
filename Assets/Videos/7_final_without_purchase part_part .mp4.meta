@@ -31,6 +31,15 @@ VideoClipImporter:
       customHeight: 720
       bitrateMode: 1
       spatialQuality: 2
+    iPhone:
+      enableTranscoding: 1
+      codec: 1
+      resizeFormat: 7
+      aspectRatio: 0
+      customWidth: 1280
+      customHeight: 720
+      bitrateMode: 1
+      spatialQuality: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
