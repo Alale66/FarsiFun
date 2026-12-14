@@ -36,8 +36,8 @@ VideoClipImporter:
       codec: 1
       resizeFormat: 7
       aspectRatio: 0
-      customWidth: 1280
-      customHeight: 720
+      customWidth: 960
+      customHeight: 540
       bitrateMode: 1
       spatialQuality: 2
   userData: 
