@@ -381,6 +381,12 @@ public sealed class KeepInputAboveKeyboard : MonoBehaviour, IPointerDownHandler,
     {
         ApplyPendingCaret();
         UpdateLongPress();
+        if (Application.platform == RuntimePlatform.IPhonePlayer)
+        {
+            PositionPasteMenuAtCaret();
+            return;
+        }
+
         if (!Application.isMobilePlatform || rootCanvas == null)
             return;
 
